@@ -271,6 +271,75 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // 4 bis. Lightbox : agrandissement d'une image au clic
+  const lightbox = document.createElement('div');
+  lightbox.className = 'lightbox';
+  lightbox.setAttribute('role', 'dialog');
+  lightbox.setAttribute('aria-modal', 'true');
+  lightbox.setAttribute('aria-label', 'Image agrandie');
+  lightbox.innerHTML =
+    '<button type="button" class="lightbox-btn lightbox-close" aria-label="Fermer">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>' +
+    '</button>' +
+    '<button type="button" class="lightbox-btn lightbox-prev" aria-label="Image précédente">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>' +
+    '</button>' +
+    '<button type="button" class="lightbox-btn lightbox-next" aria-label="Image suivante">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg>' +
+    '</button>' +
+    '<figure class="lightbox-figure">' +
+      '<img class="lightbox-img" alt="">' +
+      '<figcaption class="lightbox-caption"></figcaption>' +
+    '</figure>';
+  document.body.appendChild(lightbox);
+
+  const lightboxImg = lightbox.querySelector('.lightbox-img');
+  const lightboxCaption = lightbox.querySelector('.lightbox-caption');
+  const lightboxPrev = lightbox.querySelector('.lightbox-prev');
+  const lightboxNext = lightbox.querySelector('.lightbox-next');
+  let lightboxList = [];
+  let lightboxIndex = 0;
+
+  function showLightboxImage(index) {
+    const count = lightboxList.length;
+    lightboxIndex = (index + count) % count;
+    const current = lightboxList[lightboxIndex];
+    lightboxImg.src = current.src;
+    lightboxImg.alt = current.alt;
+    lightboxCaption.textContent = current.caption;
+    lightboxPrev.hidden = lightboxNext.hidden = count < 2;
+  }
+
+  function openLightbox(list, index) {
+    lightboxList = list;
+    showLightboxImage(index);
+    lightbox.classList.add('is-open');
+    document.body.classList.add('lightbox-open');
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('is-open');
+    document.body.classList.remove('lightbox-open');
+  }
+
+  lightbox.addEventListener('click', function (event) {
+    // Un clic sur le fond (hors image et boutons) ferme l'agrandissement
+    if (event.target === lightbox || event.target.classList.contains('lightbox-figure')) {
+      closeLightbox();
+    }
+  });
+  lightbox.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+  lightboxPrev.addEventListener('click', function () { showLightboxImage(lightboxIndex - 1); });
+  lightboxNext.addEventListener('click', function () { showLightboxImage(lightboxIndex + 1); });
+  lightboxImg.addEventListener('click', closeLightbox);
+
+  document.addEventListener('keydown', function (event) {
+    if (!lightbox.classList.contains('is-open')) return;
+    if (event.key === 'Escape') closeLightbox();
+    else if (event.key === 'ArrowLeft') showLightboxImage(lightboxIndex - 1);
+    else if (event.key === 'ArrowRight') showLightboxImage(lightboxIndex + 1);
+  });
+
   // 4. Ouverture et fermeture de la page détail d'un projet
   function openProjectDetail(project) {
     savedPortfolioScrollY = window.pageYOffset || document.documentElement.scrollTop;
@@ -289,12 +358,21 @@ document.addEventListener('DOMContentLoaded', function () {
       description.hidden = !project.description;
     }
     detailMedia.innerHTML = '';
-    detailMedia.classList.toggle('project-media-stack--horizontal', ['shadow-chibi', 'dekukid'].includes(project.id));
+    detailMedia.classList.remove('project-media-stack--horizontal');
 
-    // Première image = image de couverture ("Rendu"), suivie des autres médias
+    const isVertical = ['shadow-chibi', 'dekukid'].includes(project.id);
+    const isOdd = project.media.length % 2 === 1;
+    const lightboxItems = [];
+
+    // Rangées de 2 : si le nombre d'éléments est impair, le rendu final (1er) prend toute la largeur
+    // (projets horizontaux) ou le dernier élément est centré (projets verticaux)
     project.media.forEach(function (item, idx) {
       const figure = document.createElement('figure');
-      figure.className = 'project-media-item' + (['shadow-chibi', 'dekukid'].includes(project.id) ? ' project-media-item--compact' : '');
+      let classes = 'project-media-item';
+      if (isVertical) classes += ' project-media-item--compact';
+      if (isOdd && !isVertical && idx === 0) classes += ' project-media-item--wide';
+      if (isOdd && isVertical && idx === project.media.length - 1) classes += ' project-media-item--alone';
+      figure.className = classes;
 
       if (item.type === 'video') {
         figure.innerHTML =
@@ -303,11 +381,16 @@ document.addEventListener('DOMContentLoaded', function () {
             '<span>' + item.caption + '</span>' +
           '</figcaption>';
       } else {
+        const lightboxIndex = lightboxItems.length;
+        lightboxItems.push({ src: item.src, caption: item.caption, alt: project.title + ' — ' + item.caption });
         figure.innerHTML =
           '<img src="' + item.src + '" alt="' + project.title + ' — ' + item.caption + '" loading="lazy">' +
           '<figcaption class="project-media-caption">' +
             '<span>' + item.caption + '</span>' +
           '</figcaption>';
+        figure.querySelector('img').addEventListener('click', function () {
+          openLightbox(lightboxItems, lightboxIndex);
+        });
       }
 
       detailMedia.appendChild(figure);
@@ -328,6 +411,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function closeProjectDetail(restoreScroll) {
     if (detailView.hidden) return;
+    closeLightbox();
 
     // Met en pause toute vidéo en cours de lecture avant de quitter
     const videos = detailMedia.querySelectorAll('video');
