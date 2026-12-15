@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tristan Michel — Game Artist 3D</title>
+
+  <!-- Import de la typographie Google Fonts : Bellota Text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bellota+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Feuille de style locale (chemin relatif) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Écran d'animation d'entrée au chargement -->
+  <div id="intro-loader" class="intro-loader" aria-hidden="true">
+    <div class="intro-content">
+      <span class="intro-tag">SYSTEM // PORTFOLIO_3D</span>
+      <p class="intro-name">TRISTAN MICHEL</p>
+      <div class="intro-bar"><span class="intro-progress"></span></div>
+    </div>
+  </div>
+
+  <!-- Barre supérieure mobile avec bouton Menu -->
+  <header class="mobile-topbar">
+    <a href="#home" class="mobile-brand">Tristan Michel</a>
+    <button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="sidebar">
+      Menu
+    </button>
+  </header>
+
+  <!-- Volet latéral gauche compact et design -->
+  <aside id="sidebar" class="sidebar">
+    <canvas id="sidebar-constellation" class="sidebar-constellation" aria-hidden="true"></canvas>
+    <div class="sidebar-top">
+      <div class="sidebar-header">
+        <a href="#home" class="brand-lockup" aria-label="Tristan Michel — Game Artist 3D">
+          <span class="brand-monogram">TM<span>.</span></span>
+          <span class="brand-caption" aria-label="Game Artist 3D">
+            <span class="brand-game">GAME</span>
+            <span class="brand-artist">ARTIST</span>
+            <span class="brand-3d">3D</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Navigation principale">
+        <ul>
+          <li>
+            <a href="#home" class="nav-link icon-btn active" data-section="home" title="Home" aria-label="Home">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10.5 12 3l9 7.5"/>
+                <path d="M5 9.5V20h14V9.5"/>
+                <path d="M9.5 20v-6h5v6"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="#portfolio" class="nav-link icon-btn" data-section="portfolio" title="Portfolio" aria-label="Portfolio">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2.5 20.5 7.5v9L12 21.5 3.5 16.5v-9L12 2.5Z"/>
+                <path d="M3.5 7.5 12 12.5l8.5-5"/>
+                <path d="M12 12.5v9"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="#contact" class="nav-link icon-btn" data-section="contact" title="Contact" aria-label="Contact">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="m3 7 9 6 9-6"/>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Réseaux & CV (icônes uniquement) -->
+    <div class="sidebar-footer">
+      <a
+        href="https://www.artstation.com/woody_draw"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-link icon-btn"
+        title="ArtStation"
+        aria-label="Profil ArtStation de Tristan Michel"
+      >
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M1.77 16.88L3.8 20.4c.38.66 1.09 1.07 1.85 1.07h12.69l-2.66-4.59H1.77zm20.38-.03c0-.43-.13-.84-.35-1.19L14.37 2.75A2.14 2.14 0 0 0 12.51 1.7H8.83l11.42 19.77 1.62-2.81c.29-.49.28-.89.28-1.81zM12.91 13.56L7.34 3.92 1.77 13.56h11.14z"/>
+        </svg>
+      </a>
+
+      <a
+        href="https://www.linkedin.com/in/tristan-michel-35658732b/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-link icon-btn"
+        title="LinkedIn"
+        aria-label="Profil LinkedIn de Tristan Michel"
+      >
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17.34V10.67H6.12V17.34H8.34ZM7.23 9.75C8 9.75 8.46 9.24 8.46 8.61C8.45 7.96 8 7.47 7.25 7.47C6.5 7.47 6 7.96 6 8.61C6 9.24 6.48 9.75 7.21 9.75H7.23ZM17.88 17.34V13.56C17.88 11.53 16.8 10.59 15.36 10.59C14.21 10.59 13.7 11.22 13.41 11.66V10.67H11.19C11.22 11.15 11.19 17.34 11.19 17.34H13.41V13.62C13.41 13.42 13.43 13.22 13.49 13.08C13.65 12.68 14.01 12.27 14.62 12.27C15.41 12.27 15.73 12.87 15.73 13.75V17.34H17.88Z"/>
+        </svg>
+      </a>
+
+      <a
+        href="CV-Tristan-Michel.pdf"
+        class="cv-badge-link"
+        download="Tristan-Michel-CV.pdf"
+        title="Télécharger mon CV"
+        aria-label="Télécharger le CV de Tristan Michel"
+      ><span class="cv-mark" aria-hidden="true"><span class="cv-c">C</span><span class="cv-v">V</span></span></a>
+    </div>
+  </aside>
+
+  <!-- Constellation réactive au défilement sur la zone principale -->
+  <canvas id="main-constellation" class="main-constellation" aria-hidden="true"></canvas>
+
+  <!-- VUE PRINCIPALE : LES TROIS SECTIONS (HOME, PORTFOLIO, CONTACT) -->
+  <main id="main-view" class="main-content">
+
+    <!-- SECTION 1 : HOME -->
+    <section id="home" class="section home-section">
+      <div class="home-content">
+        <header class="home-heading">
+          <span class="home-kicker">GAME ART 3D</span>
+          <h1>Tristan Michel</h1>
+        </header>
+
+        <!-- Images décoratives des projets : volontairement non cliquables -->
+        <div id="home-gallery" class="home-gallery" aria-label="Aperçu des projets 3D"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : PORTFOLIO (grille épurée inspirée de Saul Fougnier) -->
+    <section id="portfolio" class="section portfolio-section">
+      <div class="portfolio-wrapper">
+        <header class="section-header">
+          
+          <h2>Portfolio</h2>
+        </header>
+
+        <!-- Grille des projets générée depuis js/main.js selon l'ordre des dossiers -->
+        <div id="portfolio-grid" class="portfolio-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : CONTACT -->
+    <section id="contact" class="section contact-section">
+      <div class="contact-container">
+        <header class="section-header contact-heading">
+          <h2>Contact</h2>
+          <p class="contact-email-line">
+            <a id="contact-email" class="contact-email" href="#" role="link" aria-label="Afficher l’adresse e-mail">Afficher l’adresse e-mail</a>
+          </p>
+        </header>
+
+        <nav class="contact-socials" aria-label="Mes liens professionnels">
+          <a href="https://www.artstation.com/woody_draw" target="_blank" rel="noopener noreferrer" class="contact-social-link" aria-label="ArtStation" title="ArtStation">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.77 16.88L3.8 20.4c.38.66 1.09 1.07 1.85 1.07h12.69l-2.66-4.59H1.77zm20.38-.03c0-.43-.13-.84-.35-1.19L14.37 2.75A2.14 2.14 0 0 0 12.51 1.7H8.83l11.42 19.77 1.62-2.81c.29-.49.28-.89.28-1.81zM12.91 13.56L7.34 3.92 1.77 13.56h11.14z"/></svg>
+            <span>ArtStation</span>
+          </a>
+          <a href="https://www.linkedin.com/in/tristan-michel-35658732b/" target="_blank" rel="noopener noreferrer" class="contact-social-link" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17.34V10.67H6.12V17.34H8.34ZM7.23 9.75C8 9.75 8.46 9.24 8.46 8.61C8.45 7.96 8 7.47 7.25 7.47C6.5 7.47 6 7.96 6 8.61C6 9.24 6.48 9.75 7.21 9.75H7.23ZM17.88 17.34V13.56C17.88 11.53 16.8 10.59 15.36 10.59C14.21 10.59 13.7 11.22 13.41 11.66V10.67H11.19C11.22 11.15 11.19 17.34 11.19 17.34H13.41V13.62C13.41 13.42 13.43 13.22 13.49 13.08C13.65 12.68 14.01 12.27 14.62 12.27C15.41 12.27 15.73 12.87 15.73 13.75V17.34H17.88Z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="CV-Tristan-Michel.pdf" class="contact-social-link" download="Tristan-Michel-CV.pdf" aria-label="Télécharger mon CV" title="Télécharger mon CV">
+            <span class="cv-mark contact-cv-mark" aria-hidden="true"><span class="cv-c">C</span><span class="cv-v">V</span></span>
+          </a>
+        </nav>
+
+        <div class="about-block">
+          <h3>À propos de moi</h3>
+          <p>Étudiant en Game Art au Gaming Campus, je recherche un stage de 3 mois ainsi qu’une alternance de 2 ans dans le cadre de mon futur master.</p>
+        </div>
+
+        <div class="software-block">
+          <span class="contact-kicker">MES OUTILS</span>
+          <div class="software-grid" aria-label="Logiciels utilisés">
+            <div class="software-item" title="Adobe Photoshop"><img src="https://www.adobe.com/cc-shared/assets/img/product-icons/svg/photoshop-40.svg" alt="Adobe Photoshop" loading="lazy"></div>
+            <div class="software-item" title="Autodesk Maya"><img src="assets/software/maya.png" alt="Autodesk Maya" loading="lazy"></div>
+            <div class="software-item" title="Blender"><img src="assets/software/blender.png" alt="Blender" loading="lazy"></div>
+            <div class="software-item" title="Substance 3D Painter"><img src="assets/software/substance-painter.png" alt="Substance 3D Painter" loading="lazy"></div>
+            <div class="software-item" title="Unreal Engine"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/unrealengine/unrealengine-original.svg" alt="Unreal Engine" loading="lazy"></div>
+            <div class="software-item" title="ZBrush"><img src="assets/software/zbrush.png" alt="ZBrush" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- VUE DÉTAIL D'UN PROJET (conserve le volet gauche fixe) -->
+  <section id="project-detail-view" class="main-content project-detail-view" hidden aria-label="Détail du projet">
+    <div class="project-detail-container">
+      <div class="project-detail-topbar">
+        <button type="button" id="back-to-portfolio" class="back-btn" aria-label="Retour au portfolio">
+          <svg class="back-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Retour</span>
+        </button>
+      </div>
+
+      <header class="project-detail-header">
+        
+        <h1 id="project-detail-title" class="project-detail-title">Titre du projet</h1>
+      </header>
+
+      <!-- Liste verticale des rendus et étapes du projet (Rendu en premier, puis par numéro) -->
+      <div id="project-detail-media" class="project-media-stack"></div>
+    </div>
+  </section>
+
+  <!-- Script local (chemin relatif) -->
+  <script src="js/main.js"></script>
+</body>
+</html>
