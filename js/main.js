@@ -10,30 +10,50 @@ const PORTFOLIO_PROJECTS = [
     "number": "01",
     "title": "Diorama",
     "description": "Voici mon premier diorama, réalisé en une trentaine d’heures environ. L’objectif était de concevoir une île flottante stylisée, inspirée de Tatooine, intégrant divers éléments issus de l’univers de Star Wars. Ce projet m’a permis d’explorer la création d’environnements et l’intégration d’objets, tout en développant une scène cohérente puisant son inspiration dans cet univers de science-fiction emblématique.",
-    "cover": "media/1 Diorama/Rendu Diorama.png",
+    "cover": "media/1 Diorama/Rendu Diorama.jpg",
     "media": [
       {
-        "src": "media/1 Diorama/Rendu Diorama.png",
+        "src": "media/1 Diorama/Rendu Diorama.jpg",
         "type": "image",
         "caption": "Rendu final"
       },
       {
-        "src": "media/1 Diorama/1 Diorama_build2.png",
+        "src": "media/1 Diorama/1 Diorama_turn.webm",
+        "type": "video",
+        "caption": "Diorama turn"
+      },
+      {
+        "src": "media/1 Diorama/2 Diorama_Tie.webm",
+        "type": "video",
+        "caption": "Diorama Tie"
+      },
+      {
+        "src": "media/1 Diorama/3 Diorama_R2.webm",
+        "type": "video",
+        "caption": "Diorama R2"
+      },
+      {
+        "src": "media/1 Diorama/4 Diorama_LS.webm",
+        "type": "video",
+        "caption": "Diorama LS"
+      },
+      {
+        "src": "media/1 Diorama/5 Diorama_build2.jpg",
         "type": "image",
         "caption": "Diorama build2"
       },
       {
-        "src": "media/1 Diorama/2 Diorama_R2.png",
-        "type": "image",
-        "caption": "Diorama R2"
-      },
-      {
-        "src": "media/1 Diorama/3 Diorama_Tie.png",
+        "src": "media/1 Diorama/6 Diorama_Tie.jpg",
         "type": "image",
         "caption": "Diorama Tie"
       },
       {
-        "src": "media/1 Diorama/4 Diorama_LS.png",
+        "src": "media/1 Diorama/7 Diorama_R2.jpg",
+        "type": "image",
+        "caption": "Diorama R2"
+      },
+      {
+        "src": "media/1 Diorama/8 Diorama_LS.jpg",
         "type": "image",
         "caption": "Diorama LS"
       }
@@ -44,25 +64,25 @@ const PORTFOLIO_PROJECTS = [
     "number": "02",
     "title": "Buste",
     "description": "Voici la création de mon buste inspiré de Blasphemous : je l’ai d’abord sculpté, puis j’ai effectué une retopologie, avant de créer les textures et de l’importer dans Unreal Engine.",
-    "cover": "media/2 Buste/Rendu Buste.png",
+    "cover": "media/2 Buste/Rendu Buste.jpg",
     "media": [
       {
-        "src": "media/2 Buste/Rendu Buste.png",
+        "src": "media/2 Buste/Rendu Buste.jpg",
         "type": "image",
         "caption": "Rendu final"
       },
       {
-        "src": "media/2 Buste/1 Buste_turn.mp4",
+        "src": "media/2 Buste/1 Buste_turn.webm",
         "type": "video",
         "caption": "Buste turn"
       },
       {
-        "src": "media/2 Buste/2 Buste_steps.png",
+        "src": "media/2 Buste/2 Buste_steps.jpg",
         "type": "image",
         "caption": "Buste steps"
       },
       {
-        "src": "media/2 Buste/3 Buste_sculpt.png",
+        "src": "media/2 Buste/3 Buste_sculpt.jpg",
         "type": "image",
         "caption": "Buste sculpt"
       }
@@ -73,35 +93,35 @@ const PORTFOLIO_PROJECTS = [
     "number": "03",
     "title": "Bat",
     "description": "Voici mon premier projet personnel. J’y ai consacré environ quinze heures, en travaillant un peu chaque jour pendant près d’une semaine.",
-    "cover": "media/3 Bat/Rendu Bat.png",
+    "cover": "media/3 Bat/Rendu Bat.jpg",
     "media": [
       {
-        "src": "media/3 Bat/Rendu Bat.png",
+        "src": "media/3 Bat/Rendu Bat.jpg",
         "type": "image",
         "caption": "Rendu final"
       },
       {
-        "src": "media/3 Bat/1 Bat_animation.mp4",
+        "src": "media/3 Bat/1 Bat_animation.webm",
         "type": "video",
         "caption": "Bat animation"
       },
       {
-        "src": "media/3 Bat/2 Bat_steps.png",
+        "src": "media/3 Bat/2 Bat_steps.jpg",
         "type": "image",
         "caption": "Bat steps"
       },
       {
-        "src": "media/3 Bat/3 Bat_turn.mp4",
+        "src": "media/3 Bat/3 Bat_turn.webm",
         "type": "video",
         "caption": "Bat turn"
       },
       {
-        "src": "media/3 Bat/4 Bat_textures.png",
+        "src": "media/3 Bat/4 Bat_textures.jpg",
         "type": "image",
         "caption": "Bat textures"
       },
       {
-        "src": "media/3 Bat/5 Bat_sculpt.png",
+        "src": "media/3 Bat/5 Bat_sculpt.jpg",
         "type": "image",
         "caption": "Bat sculpt"
       }
@@ -112,15 +132,15 @@ const PORTFOLIO_PROJECTS = [
     "number": "04",
     "title": "Shadow Chibi",
     "description": "Voici un petit projet de sculpture rapide réalisé en 5 heures.",
-    "cover": "media/4 Shadow Chibi/Rendu Shadow_Chibi.png",
+    "cover": "media/4 Shadow Chibi/Rendu Shadow_Chibi.jpg",
     "media": [
       {
-        "src": "media/4 Shadow Chibi/Rendu Shadow_Chibi.png",
+        "src": "media/4 Shadow Chibi/Rendu Shadow_Chibi.jpg",
         "type": "image",
         "caption": "Rendu final"
       },
       {
-        "src": "media/4 Shadow Chibi/1 Shadow_Chibi_render.png",
+        "src": "media/4 Shadow Chibi/1 Shadow_Chibi_render.jpg",
         "type": "image",
         "caption": "Shadow Chibi render"
       }
@@ -131,20 +151,20 @@ const PORTFOLIO_PROJECTS = [
     "number": "05",
     "title": "Dekukid",
     "description": "Voici un petit projet de sculpture réalisé dans ZBrush.",
-    "cover": "media/5 Dekukid/Rendu Dekukid.png",
+    "cover": "media/5 Dekukid/Rendu Dekukid.jpg",
     "media": [
       {
-        "src": "media/5 Dekukid/Rendu Dekukid.png",
+        "src": "media/5 Dekukid/Rendu Dekukid.jpg",
         "type": "image",
         "caption": "Rendu final"
       },
       {
-        "src": "media/5 Dekukid/1 Dekukid_render.png",
+        "src": "media/5 Dekukid/1 Dekukid_render.jpg",
         "type": "image",
         "caption": "Dekukid render"
       },
       {
-        "src": "media/5 Dekukid/2 Dekukid_render.png",
+        "src": "media/5 Dekukid/2 Dekukid_render.jpg",
         "type": "image",
         "caption": "Dekukid render"
       }
@@ -155,15 +175,15 @@ const PORTFOLIO_PROJECTS = [
     "number": "06",
     "title": "Shuriken",
     "description": "Voici un petit projet de modélisation réalisé dans Blender.",
-    "cover": "media/6 Shuriken/Rendu Shuriken.png",
+    "cover": "media/6 Shuriken/Rendu Shuriken.jpg",
     "media": [
       {
-        "src": "media/6 Shuriken/Rendu Shuriken.png",
+        "src": "media/6 Shuriken/Rendu Shuriken.jpg",
         "type": "image",
         "caption": "Rendu final"
       },
       {
-        "src": "media/6 Shuriken/1 Shuriken_render.png",
+        "src": "media/6 Shuriken/1 Shuriken_render.jpg",
         "type": "image",
         "caption": "Shuriken render"
       }
