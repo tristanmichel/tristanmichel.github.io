@@ -641,20 +641,30 @@ body {
   margin-bottom: 2.25rem;
 }
 
+/* Même style que le bouton Retour mobile : pilule, bord bleu, fond sombre flouté, halo */
 .back-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.65rem;
-  background: transparent;
-  border: 1px solid var(--border-subtle);
-  border-radius: 4px;
+  min-height: 48px;
+  background: rgba(13, 17, 26, 0.94);
+  border: 1px solid var(--accent-blue);
+  border-radius: 999px;
   color: var(--text-main);
   font-family: var(--font-main);
   font-size: 0.95rem;
   letter-spacing: 0.08em;
-  padding: 0.55rem 1.05rem;
+  padding: 0.75rem 1.1rem;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.42), 0 0 12px var(--accent-glow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   cursor: pointer;
-  transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.back-btn:active {
+  transform: scale(0.96);
 }
 
 .back-arrow {
@@ -666,7 +676,7 @@ body {
 .back-btn:hover {
   border-color: var(--accent-blue);
   color: var(--accent-blue);
-  box-shadow: 0 0 12px var(--accent-glow);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.42), 0 0 18px var(--accent-glow);
 }
 
 .back-btn:hover .back-arrow {
@@ -1085,9 +1095,34 @@ body {
     padding: calc(var(--mobile-header-height) + 1.5rem) 1.25rem 4rem;
   }
 
-  /* Sur mobile, le bouton Retour est masqué : on revient via le bouton Menu */
+  /* Sur mobile, le bouton Retour reste accessible pendant tout le défilement.
+     Il est fixé en bas à droite, dans la zone naturellement accessible au pouce. */
   .project-detail-topbar {
-    display: none;
+    display: block;
+    margin: 0;
+  }
+
+  .project-detail-topbar .back-btn {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 1200;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.75rem 1.1rem;
+    border: 1px solid var(--accent-blue);
+    border-radius: 999px;
+    background: rgba(13, 17, 26, 0.94);
+    color: var(--text-main);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.42), 0 0 12px var(--accent-glow);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .project-detail-topbar .back-btn:active {
+    transform: scale(0.96);
   }
 
   .section-placeholder {
